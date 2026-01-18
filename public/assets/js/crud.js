@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var API_BASE = window.DEFIANCE_API_BASE || "http://localhost:8080/api";
+  var API_BASE = window.DEFIANCE_API_BASE || "https://defiance-spring.onrender.com/api";
   var root = document.getElementById("crudRoot");
   var baseEl = document.getElementById("apiBase");
   if (baseEl) baseEl.textContent = API_BASE;

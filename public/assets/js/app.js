@@ -3,7 +3,7 @@
   "use strict";
 
   var Defiance = window.Defiance || {};
-  var API_BASE = window.DEFIANCE_API_BASE || "/defiance-backend/public/api";
+  var API_BASE = window.DEFIANCE_API_BASE || "https://defiance-spring.onrender.com/api";
   var CART_KEY = "defiance_cart_id";
   var TOKEN_KEY = "defiance_auth_token";
   var USER_KEY = "defiance_user";

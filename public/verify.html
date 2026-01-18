@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>DEFIANCE - Verify Email</title>
+
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.css">
+    <link rel="stylesheet" href="assets/css/defiance.css">
+  </head>
+  <body>
+    <div class="container" style="padding:60px 0;">
+      <div class="row">
+        <div class="col-lg-8">
+          <h2>Email Verification</h2>
+          <p id="verifyStatus">Verifying your email...</p>
+          <a href="index.html" class="main-dark-button" style="margin-top:16px;display:inline-block;">Go to Sign In</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/jquery-2.1.0.min.js"></script>
+    <script>
+      window.DEFIANCE_API_BASE = "http://localhost:8080/api";
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var email = params.get("email");
+        var token = params.get("token");
+        var status = document.getElementById("verifyStatus");
+
+        if (!email || !token) {
+          status.textContent = "Invalid verification link.";
+          return;
+        }
+
+        fetch(window.DEFIANCE_API_BASE + "/auth/verify-link?email=" + encodeURIComponent(email) + "&token=" + encodeURIComponent(token))
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            status.textContent = data.success ? "Email verified. You can sign in now." : (data.message || "Verification failed.");
+          })
+          .catch(function () {
+            status.textContent = "Verification failed.";
+          });
+      })();
+    </script>
+  </body>
+</html>
+
+
+
+
+
+
